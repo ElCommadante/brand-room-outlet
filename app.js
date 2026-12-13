@@ -14,29 +14,27 @@ function addCart(){if(!chosenSize){alert('Izaberi veličinu.');return}cart.push(
 function showCart(){$('basket').classList.add('open');renderCart()}
 function renderCart(){$('cartitems').innerHTML=cart.length?cart.map((x,i)=>`<div class="item"><div><b>${escapeHTML(x.name)}</b><br>Broj ${x.size} · ${currency(x.price)}</div><button class="button ghost" onclick="cart.splice(${i},1);$('basketcount').textContent=cart.length;renderCart()">×</button></div>`).join(''):'<p class="note">Lista je prazna.</p>';$('total').textContent=currency(cart.reduce((s,x)=>s+x.price,0));$('sendorder').disabled=!cart.length}
 function orderMessage(){return 'Zdravo! 👋 Zanima me dostupnost sledećih artikala iz BRAND ROOM kolekcije:\n\n'+cart.map(x=>`• BR-${String(x.id).padStart(3,'0')} — ${x.name}\nVeličina: ${x.size}\nCena: ${currency(x.price)}${x.source?'\nObjava: '+x.source:''}`).join('\n\n')+'\n\nDa li su dostupni i kolika je cena dostave? Hvala!'}
-async function sendCart(){
+function sendCart(){
  if(!cart.length)return;
- const msg=orderMessage(),dm='https://ig.me/m/brandroom.rs';
- const field=$('ordertext');field.value=msg;
- let copied=false;
- // First attempt runs synchronously during the button press, for mobile Safari.
- field.removeAttribute('readonly');
- field.focus();field.select();field.setSelectionRange(0,msg.length);
- try{copied=!!document.execCommand('copy')}catch(e){}
- field.setAttribute('readonly','readonly');
- if(!copied&&navigator.clipboard&&window.isSecureContext){
-   try{await navigator.clipboard.writeText(msg);copied=true}catch(e){}
- }
- if(copied){
-   // Same tab: avoids popup blockers on mobile devices.
-   window.location.assign(dm);
- }else{
-   $('basket').classList.remove('open');
-   $('copyfeedback').textContent='Telefon nije dozvolio automatsko kopiranje. Dodirni KOPIRAJ PORUKU, pa OTVORI INSTAGRAM DM.';
-   $('orderdialog').classList.add('open');document.body.classList.add('dialog-open');
- }
+ $('basket').classList.remove('open');
+ $('ordertext').value=orderMessage();
+ $('copyfeedback').textContent='1. Kopiraj upit. 2. Otvori direktan Instagram razgovor i nalepi poruku.';
+ $('orderdialog').classList.add('open');
+ document.body.classList.add('dialog-open');
 }
-async function copyOrder(){const field=$('ordertext'),val=field.value;field.removeAttribute('readonly');field.focus();field.select();field.setSelectionRange(0,val.length);let success=false;try{success=document.execCommand('copy')}catch(e){}if(!success&&navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(val);success=true}catch(e){}}field.setAttribute('readonly','readonly');$('copyfeedback').textContent=success?'✓ Poruka kopirana! Sada klikni na 2. OTVORI INSTAGRAM DM i nalepi je.':'Ako telefon ne kopira automatski, drži prst na tekstu, izaberi Kopiraj, pa klikni na 2. OTVORI INSTAGRAM DM.'}
+async function copyOrder(){
+ const f=$('ordertext'),v=f.value;
+ let success=false;
+ // Trigger the legacy copy operation immediately during the tap, for mobile Safari.
+ f.removeAttribute('readonly');f.focus();f.select();f.setSelectionRange(0,v.length);
+ try{success=!!document.execCommand('copy')}catch(e){}
+ if(!success&&window.isSecureContext&&navigator.clipboard){
+  try{await navigator.clipboard.writeText(v);success=true}catch(e){}
+ }
+ f.setAttribute('readonly','readonly');
+ $('copyfeedback').textContent=success?'✓ Upit je kopiran! Sada otvori Instagram DM, nalepi tekst i pritisni Pošalji.':'Telefon je blokirao kopiranje. Drži prst na tekstu iznad, izaberi Kopiraj, pa otvori Instagram DM.';
+ $('copyfeedback').classList.toggle('copied',success);
+}
 
 function closeDialogs(){document.querySelectorAll('.overlay').forEach(x=>x.classList.remove('open'));document.body.classList.remove('dialog-open')}
 function toggleReview(){reviewMode=!reviewMode;$('reviewtoggle').textContent=reviewMode?'ISKLJUČI PROVERU SLIKA':'PROVERA SLIKA';render();alert(reviewMode?'Režim provere je uključen. Otvori detalje artikla i izaberi ISPRAVI SLIKU. Izmene se pamte samo u ovom pregledaču.':'Režim provere je isključen.')}
