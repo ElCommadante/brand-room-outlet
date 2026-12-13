@@ -1,0 +1,157 @@
+name: Promena cena na sajtu
+run-name: Promena cena na sajtu
+on:
+  workflow_dispatch:
+    inputs:
+      artikal:
+        description: 'Artikal za pojedinačnu izmenu'
+        type: choice
+        default: 'Bez pojedinačnog unosa'
+        options:
+          - 'Bez pojedinačnog unosa'
+          - 'BR-001 Crne čizme zeleni đon (38, 39, 40, 41)'
+          - 'BR-002 Krem čizme na platformi (40)'
+          - 'BR-003 Belo-sive patike (40)'
+          - 'BR-004 Crne čizme narandžasti đon (37, 38, 39, 40, 41)'
+          - 'BR-005 Teget-sive patike (38)'
+          - 'BR-006 Braon obuća na platformi (38)'
+          - 'BR-007 Tirkizne patike (37)'
+          - 'BR-008 Leopard salonke (38)'
+          - 'BR-009 Crveno-crne patike (40, 41)'
+          - 'BR-010 Patike (39, 41)'
+          - 'BR-011 Ženske patike (37, 38, 40)'
+          - 'BR-012 Salonke (38, 39, 40, 41)'
+          - 'BR-013 Ženske patike (37, 40, 41)'
+          - 'BR-014 Ženske patike (37, 40, 41)'
+          - 'BR-015 Muške patike (44, 45)'
+          - 'BR-016 Muške patike poslednji par (44)'
+          - 'BR-017 Muške patike poslednji par (44)'
+          - 'BR-018 Ženske patike (38)'
+          - 'BR-019 Ženske patike (37, 39, 40)'
+          - 'BR-020 Muške patike (41, 44, 45)'
+          - 'BR-021 Salonke (38, 41)'
+          - 'BR-022 Ženske patike (38)'
+          - 'BR-023 Muške patike (41)'
+          - 'BR-024 Ženske patike (39)'
+          - 'BR-025 Salonke (39)'
+          - 'BR-026 Mokasine (37, 40)'
+          - 'BR-027 Čizme (39, 40)'
+          - 'BR-028 Muške patike (43, 46)'
+          - 'BR-029 Čizme (39, 40)'
+      cena:
+        description: 'Nova cena u RSD, npr. 4999'
+        type: string
+        default: ''
+      vise_cena:
+        description: 'Više cena odjednom, npr. BR-001=4999, BR-002=5699'
+        type: string
+        default: ''
+      objavi:
+        description: 'Objavi izmene (ako nije uključeno, samo pregled)'
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: brand-room-prices-main
+  cancel-in-progress: false
+jobs:
+  izmeni:
+    if: github.actor_id == '368400276' && github.triggering_actor == 'ElCommadante' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Proveri i sačuvaj cene
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import re
+          import urllib.request
+          from pathlib import Path
+          
+          def parse_changes(article, price, batch):
+              pairs = []
+              if article != "Bez pojedinačnog unosa" or price:
+                  m = re.fullmatch(r"BR-(\d{3}) .+", article)
+                  if not m or not re.fullmatch(r"[1-9][0-9]{0,6}", price):
+                      raise ValueError("Izaberi artikal i upiši iznos bez tačke, npr. 4999.")
+                  pairs.append((int(m[1]), int(price)))
+              if batch:
+                  for part in re.split(r"[,;\n]+", batch):
+                      m = re.fullmatch(r"\s*BR-(\d{3})\s*(?:=|:|\s)\s*([1-9][0-9]{0,6})\s*", part, flags=re.I)
+                      if not m:
+                          raise ValueError("Za više artikala koristi format: BR-001=4999, BR-002=5699.")
+                      pairs.append(tuple(map(int, m.groups())))
+              if not pairs or len(pairs) != len(dict(pairs)):
+                  raise ValueError("Unesi bar jednu cenu i nemoj ponavljati šifre.")
+              return dict(pairs)
+          
+          def update_catalog(source, changes):
+              found = re.search(r"(?m)^const originalProducts\s*=\s*(\[)", source)
+              if not found:
+                  raise ValueError("Katalog nije u očekivanom formatu. Sajt nije menjan.")
+              start = found.start(1)
+              products, end = json.JSONDecoder().raw_decode(source[start:])
+              if (len(products) != len({p["id"] for p in products}) or
+                      not all(type(p.get("price")) is int for p in products)):
+                  raise ValueError("Katalog nije prošao proveru.")
+              original = source[start:start + end]
+              if json.dumps(products, ensure_ascii=False, separators=(",", ":")) != original:
+                  raise ValueError("Format kataloga se promenio. Sajt nije menjan.")
+              if changes.keys() - {p["id"] for p in products}:
+                  raise ValueError("Uneta je šifra koja ne postoji u katalogu.")
+              summary = []
+              for p in products:
+                  if p["id"] not in changes:
+                      continue
+                  old, new = p["price"], changes[p["id"]]
+                  if old != new:
+                      p["price"] = new
+                      summary.append(f'BR-{p["id"]:03d}: {old} RSD → {new} RSD')
+              encoded = json.dumps(products, ensure_ascii=False, separators=(",", ":"))
+              return source[:start] + encoded + source[start + end:], summary
+          
+          def main():
+              event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+              if (event["sender"]["id"] != 368400276 or
+                      os.environ["GITHUB_REPOSITORY"].lower() != "elcommadante/brand-room-outlet" or
+                      os.environ["GITHUB_REF"] != "refs/heads/main"):
+                  raise SystemExit("Samo vlasnik može da menja cene.")
+              inputs = event["inputs"]
+              changes = parse_changes(inputs["artikal"], inputs["cena"].strip(), inputs["vise_cena"].strip())
+              def request(payload=None):
+                  data = json.dumps(payload).encode() if payload is not None else None
+                  req = urllib.request.Request(
+                      "https://api.github.com/repos/ElCommadante/brand-room-outlet/contents/app.js" +
+                      ("" if data else "?ref=main"), data=data, method="PUT" if data else "GET",
+                      headers={"Authorization":"Bearer " + os.environ["GH_TOKEN"],
+                               "Accept":"application/vnd.github+json",
+                               "Content-Type":"application/json","X-GitHub-Api-Version":"2022-11-28"})
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      return json.load(response)
+              payload = request()
+              current = base64.b64decode(payload["content"]).decode("utf-8")
+              updated, summary = update_catalog(current, changes)
+              if not summary:
+                  print("Sve unete cene su već na sajtu. Nema izmene.")
+                  return
+              if inputs.get("objavi") == "true":
+                  result = request({"message":"Ažuriraj cene u katalogu", "branch":"main",
+                                    "sha":payload["sha"],"content":base64.b64encode(updated.encode()).decode()})
+                  heading = "Cene su sačuvane u katalogu. Render treba da objavi novu verziju."
+                  print("Commit:", result["commit"]["sha"])
+              else:
+                  heading = "Pregled. Nijedna cena na sajtu nije promenjena."
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                  f.write("## " + heading + "\n\n" + "\n".join("- " + line for line in summary) + "\n")
+              print(heading)
+          
+          if __name__ == "__main__":
+              main()
+          PY
