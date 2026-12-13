@@ -40,3 +40,12 @@ Poslednje ažuriranje: 13. decembar 2026.
 - Sajt: crno-beli premium identitet.
 - Za produkt fotografije/reklame koristiti originalne korisnikove fotografije, svetlo hladno siv studio i uredan prikaz. Ne izmišljati delove proizvoda.
 - Ako se prave paketi reklamnih slika: prvo pregled, zatim ZIP sa svakom PNG fotografijom zasebno u punoj rezoluciji, u skladu s dogovorenim šablonom.
+
+
+## Potvrđeno 13.12.2026 — identitet i logo sajta (najnovije)
+- Korisnik je odobrio da na javnom sajtu stoji **minimalni providni srebrni BR logo** (stilizovani srebrni talas), diskretno usklađen sa crno-belim premium identitetom.
+- U fajlu `brand-room-wave.svg` dodat je providni vektorski talasasti znak.
+- U `index.html` i `style.css` znak je dodat u zaglavlje pored natpisa BRAND ROOM i na tamni hero deo iznad slogana „STIL KOJI PRAVI RAZLIKU“. Mobilni prikaz ima manje dimenzije.
+- `favicon.svg` je promenjen da prikazuje srebrni talasasti znak u ikoni browsera. Ako se favicon odmah ne pojavi, verovatno je keš browsera.
+- Poslednja potvrđena verzija Render deployment-a: `dep-dcf02k7f3r2c73f8u69g`, status **live** 13.12.2026 u 02:22 UTC+1 prema tadašnjem toku. Kanonska adresa sajta i dalje `https://brand-room-outlet.onrender.com`.
+- Korisnik je nakon objavljivanja rekao: „dobro zapamti sve“. Ovo je trajni podsetnik za nastavak projekta. Ne menjati postojeći izgled ili tok poručivanja bez novog zahteva.
