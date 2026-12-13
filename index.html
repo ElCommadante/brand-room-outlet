@@ -20,7 +20,7 @@
 <script defer src="images/part-09.js"></script>
 <script defer src="images/part-10.js"></script>
 <script defer src="images/part-11.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=mobile5"></script>
 </head>
 <body>
 <div class="bar">BRAND ROOM · PREMIUM KOLEKCIJA · BEOGRAD</div>
@@ -32,7 +32,7 @@
 <button id="reviewtoggle" class="adminbtn" onclick="toggleReview()" hidden>PROVERA SLIKA</button>
 <div id="productdialog" class="overlay" onclick="if(event.target===this)closeDialogs()"><div class="dialog"><button class="close" onclick="closeDialogs()">×</button><div id="detailcontent"></div></div></div>
 <div id="reviewdialog" class="overlay" onclick="if(event.target===this)closeDialogs()"><div class="dialog review"><button class="close" onclick="closeDialogs()">×</button><h2>Upari originalnu fotografiju</h2><p id="reviewname"></p><p>Izaberi pravu fotografiju za ovaj artikal. Promena je lokalna na ovom uređaju.</p><div id="reviewgrid" class="review-grid"></div></div></div>
-<div id="orderdialog" class="overlay" onclick="if(event.target===this)closeDialogs()"><div class="dialog orderdialog"><button class="close" onclick="closeDialogs()" aria-label="Zatvori">×</button><div class="eyebrow">BRAND ROOM · UPIT ZA ARTIKLE</div><h2>Poruka za Instagram</h2><p>Pripremili smo poruku sa odabranim artiklima, veličinama i cenama. Instagram ne dozvoljava sajtu da sam pošalje poruku u tvoje ime.</p><textarea id="ordertext" rows="11" aria-label="Tekst upita"></textarea><p id="copyfeedback" class="note" role="status"></p><div class="orderactions"><button class="button" onclick="copyOrder()">1. KOPIRAJ PORUKU</button><a class="button light" href="https://ig.me/m/brandroom.rs" target="_self" id="openig">2. OTVORI INSTAGRAM DM</a></div><p class="note">Na Instagramu otvori „Poruka“, nalepi tekst i pritisni Pošalji.</p></div></div><aside id="basket" class="basket"><button class="close" onclick="$('basket').classList.remove('open')">×</button><h2>Lista za upit</h2><p class="note">Ovo nije aktivna korpa za plaćanje. Kopiraj upit i potvrdi dostupnost preko Instagram DM-a.</p><div id="cartitems"></div><div class="total" id="total">0 RSD</div><button id="sendorder" class="button" onclick="sendCart()">PRIPREMI UPIT U 2 KORAKA</button></aside>
+<div id="orderdialog" class="overlay" onclick="if(event.target===this)closeDialogs()"><div class="dialog orderdialog"><button class="close" onclick="closeDialogs()" aria-label="Zatvori">×</button><div class="eyebrow">BRAND ROOM · UPIT ZA ARTIKLE</div><h2>Poruka za Instagram</h2><p>Pripremili smo poruku sa odabranim artiklima, veličinama i cenama. Instagram ne dozvoljava sajtu da sam pošalje poruku u tvoje ime.</p><textarea id="ordertext" rows="9" readonly aria-label="Tekst upita"></textarea><p id="copyfeedback" class="note" role="status"></p><div class="orderactions"><button class="button" onclick="copyOrder()">1. KOPIRAJ PORUKU</button><a class="button light" href="https://ig.me/m/brandroom.rs" target="_self" id="openig">2. OTVORI INSTAGRAM DM</a></div><p class="note">Na Instagramu otvori „Poruka“, nalepi tekst i pritisni Pošalji.</p></div></div><aside id="basket" class="basket"><button class="close" onclick="$('basket').classList.remove('open')">×</button><h2>Lista za upit</h2><p class="note">Ovo nije aktivna korpa za plaćanje. Kopiraj upit i potvrdi dostupnost preko Instagram DM-a.</p><div id="cartitems"></div><div class="total" id="total">0 RSD</div><button id="sendorder" class="button" onclick="sendCart()">PRIPREMI UPIT U 2 KORAKA</button></aside>
 
 </body>
 </html>
