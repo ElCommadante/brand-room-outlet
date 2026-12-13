@@ -17,3 +17,5 @@
 
 /* Phone friendly Instagram checkout */
 body.dialog-open{overflow:hidden}.orderdialog{width:min(620px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch}.orderdialog textarea{font-family:Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-user-select:text;user-select:text}.orderactions .button{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center}@media(max-width:640px){.overlay{padding:9px;align-items:center;overflow-y:auto}.orderdialog{width:100%;padding:22px 15px;max-height:calc(100dvh - 18px)}.orderdialog h2{font-size:26px}.orderdialog textarea{height:160px;min-height:130px}.orderactions{flex-direction:column;gap:10px}.orderactions>*{width:100%;flex:auto;white-space:normal}.basket{padding:20px 16px}}
+
+#copyfeedback.copied{font-weight:700;color:#125c35}.orderdialog a:not(.button){text-decoration:underline}.orderactions .button{font-size:12px}
