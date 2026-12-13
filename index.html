@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="sr"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="BRAND ROOM — premium kolekcija muške i ženske obuće. Pogledajte modele, cene i veličine. Poručivanje preko Instagrama. Dostava širom Srbije.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BRAND ROOM — Stil koji pravi razliku">
+<meta property="og:description" content="Muška i ženska obuća · Pregledaj modele i pošalji upit putem Instagram poruke.">
+<title>BRAND ROOM | Premium kolekcija</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="images/part-01.js"></script>
+<script defer src="images/part-02.js"></script>
+<script defer src="images/part-03.js"></script>
+<script defer src="images/part-04.js"></script>
+<script defer src="images/part-05.js"></script>
+<script defer src="images/part-06.js"></script>
+<script defer src="images/part-07.js"></script>
+<script defer src="images/part-08.js"></script>
+<script defer src="images/part-09.js"></script>
+<script defer src="images/part-10.js"></script>
+<script defer src="images/part-11.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="bar">BRAND ROOM · PREMIUM KOLEKCIJA · BEOGRAD</div>
+<header class="header"><a class="brand" href="#">BRAND ROOM<small>PREMIUM KOLEKCIJA</small></a><nav class="nav"><a href="#kolekcija" onclick="selectCategory('Sve')">KOLEKCIJA</a><a href="#kolekcija" onclick="selectCategory('Muška obuća')">MUŠKARCI</a><a href="#kolekcija" onclick="selectCategory('Ženska obuća')">ŽENE</a><a href="#informacije">INFORMACIJE</a></nav><div class="actions"><a href="https://www.instagram.com/brandroom.rs/" target="_blank" rel="noopener" class="button light">INSTAGRAM</a><button class="iconbtn" aria-label="Otvori listu za upit" onclick="showCart()"><span class="bag-mark">UPITI</span> <span id="basketcount">0</span></button></div></header>
+<section class="hero"><div class="inside"><div class="kicker">NOVI ONLINE KATALOG</div><h1>STIL KOJI<br>PRAVI RAZLIKU.</h1><p>Muška i ženska obuća · Outlet kolekcija</p><a href="#kolekcija" class="button">ISTRAŽI KOLEKCIJU ↓</a></div></section>
+<main id="kolekcija" class="section"><div class="sectiontop"><div class="eyebrow">IZ NAŠEG INSTAGRAM KATALOGA</div><h2>ODABRANI MODELI</h2><p>29 modela · Cene i veličine prema Instagram objavama</p></div><div class="pills"><button data-cat="Sve" class="pill active" onclick="selectCategory('Sve')">SVE</button><button data-cat="Muška obuća" class="pill" onclick="selectCategory('Muška obuća')">MUŠKA OBUĆA</button><button data-cat="Ženska obuća" class="pill" onclick="selectCategory('Ženska obuća')">ŽENSKA OBUĆA</button><button data-cat="Ostala obuća" class="pill" onclick="selectCategory('Ostala obuća')">OSTALA OBUĆA</button><button data-cat="Poslednji par" class="pill" onclick="selectCategory('Poslednji par')">POSLEDNJI PAR</button></div><div class="filters"><input id="search" oninput="render()" placeholder="Pretraži kolekciju ili BR šifru" aria-label="Pretraži"><select id="sizefilter" onchange="render()"><option value="">Sve veličine</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>46</option></select><select id="sort" onchange="render()"><option value="new">Najnovije objave</option><option value="asc">Cena: niža prvo</option><option value="desc">Cena: viša prvo</option></select><span id="count" class="note">29 proizvoda</span></div><div id="products" class="grid"></div><p class="note" style="margin-top:28px">Fotografije označene „Slika za potvrdu“ nisu konačno uparene sa objavom. Cene, veličine i dostupnost mogu se promeniti. Pre poručivanja proverite artikal direktno preko Instagram objave. Na ovom sajtu nema online plaćanja.</p></main>
+<section id="informacije" class="feature"><div class="eyebrow">BRAND ROOM · BEOGRAD</div><h2>Pronađi svoj par.</h2><p>Pregledaj kolekciju, izaberi veličinu i pošalji upit Instagram porukom. Dostava širom Srbije, prema informacijama sa profila. Tačan iznos dostave i uslove zamene potvrđujemo pre kupovine.</p><a href="https://www.instagram.com/brandroom.rs/" class="button" target="_blank" rel="noopener">PORUČI PREKO INSTAGRAMA ↗</a></section>
+<footer><div class="brand">BRAND ROOM</div><p>PREMIUM KOLEKCIJA · STIL KOJI PRAVI RAZLIKU.</p><p><a href="https://www.instagram.com/brandroom.rs/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.tiktok.com/@brandroom.rs" target="_blank" rel="noopener">TikTok</a></p><p>© 2026 BRAND ROOM · Online katalog · Poručivanje putem Instagrama</p></footer>
+<button id="reviewtoggle" class="adminbtn" onclick="toggleReview()" hidden>PROVERA SLIKA</button>
+<div id="productdialog" class="overlay" onclick="if(event.target===this)closeDialogs()"><div class="dialog"><button class="close" onclick="closeDialogs()">×</button><div id="detailcontent"></div></div></div>
+<div id="reviewdialog" class="overlay" onclick="if(event.target===this)closeDialogs()"><div class="dialog review"><button class="close" onclick="closeDialogs()">×</button><h2>Upari originalnu fotografiju</h2><p id="reviewname"></p><p>Izaberi pravu fotografiju za ovaj artikal. Promena je lokalna na ovom uređaju.</p><div id="reviewgrid" class="review-grid"></div></div></div>
+<aside id="basket" class="basket"><button class="close" onclick="$('basket').classList.remove('open')">×</button><h2>Lista za upit</h2><p class="note">Ovo nije aktivna korpa za plaćanje. Kopiraj upit i potvrdi dostupnost preko Instagram DM-a.</p><div id="cartitems"></div><div class="total" id="total">0 RSD</div><button id="sendorder" class="button" onclick="sendCart()">KOPIRAJ UPIT I OTVORI INSTAGRAM</button></aside>
+
+</body>
+</html>
